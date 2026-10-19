@@ -10,10 +10,9 @@
     <link rel="shortcut icon" href="images/favicon/favicon.ico" type="image/x-icon">
     <link rel="stylesheet" type="text/css" href="stylesheet.css">
 
-    <!-- Always-playing video thumbs -->
     <style>
     h2 {
-      margin: 0px 0 0px 0;  /* ← 这是缩小标题上下空间的关键 */
+      margin: 0px 0 0px 0;  
       font-size: 1.45rem;
     }
 
@@ -32,9 +31,7 @@
   text-decoration: none;
 }
 
-
     </style>
-  
 
   </head>
 
@@ -42,7 +39,7 @@
     <table style="width:100%;max-width:800px;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
       <tr style="padding:0px">
         <td style="padding:0px">
-          <!-- Header / Intro -->
+
           <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
             <tr style="padding:0px">
               <td style="padding:2.5%;width:63%;vertical-align:middle">
@@ -70,18 +67,16 @@
                   <a href="mailto:sangliteng@berkeley.edu">Email</a> &nbsp;/&nbsp;
                   <a href="https://scholar.google.com/citations?user=xwUnf-0AAAAJ&hl=en">Scholar</a> &nbsp;/&nbsp;
                   <a href="https://x.com/SangliTeng">X (Twitter)</a> &nbsp; 
-                  <!-- /&nbsp; -->
-                  <!-- <a href="https://github.com/SangliTeng/">GitHub</a> -->
+
                 </p>
               </td>
               <td style="padding:2.5%;width:37%;max-width:37%">
-                <!-- Replace images/sangli.jpg with your headshot file name -->
+
                 <a href="data/TengSangli25_DC017_sq.jpg "><img style="width:100%;max-width:100%;object-fit: cover; border-radius: 50%;" alt="profile photo" src="data/TengSangli25_DC017_sq.jpg" class="hoverZoomLink"></a>
               </td>
             </tr>
           </tbody></table>
 
-          <!-- Research blurb -->
           <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
               <tr>
               <td style="padding:16px;width:100%;vertical-align:middle">
@@ -93,7 +88,6 @@
             </tr>
           </tbody></table>
 
-          <!-- Honors & Awards -->
           <table style="width:100%;border:0px;border-spacing:0px 10px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
             <tr>
               <td style="padding:16px;width:100%;vertical-align:middle">
@@ -105,7 +99,7 @@
                   <li>[03/2026] ProQuest Distinguished Dissertation Award Honorable Mention 🏆</li>
                   <li>[06/2025] RSS 2025 Outstanding Reviewer Award 🏆</li>
                   <li>[06/2025] Most Popular Poster Award 🏆 RSS 2025 <em>"Equivariant Systems"</em> Workshop</li>
-                  <!-- <li>[04/2025] Best Paper Finalist 🏆, 2024 IEEE RAS TC on Model-Based Optimization for Robotics</li> -->
+
                   <li>[04/2024] Rackham Predoctoral Fellowship</li>
                   <li>[07/2023] Best Paper Award Finalist 🏆 RSS 2023</li>
                   <li>[08/2020] University of Michigan Robotics Institute Fellowship</li>
@@ -114,7 +108,6 @@
             </tr>
           </tbody></table>
 
-          <!-- Publications (auto from BibTeX on GitHub Pages) -->
           <table style="width:100%;border:0px;border-spacing:0px 10px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
             <tr>
               <td style="padding:16px;width:100%;vertical-align:middle">
@@ -122,43 +115,14 @@
 
 <table style="width:100%;border:0px;border-spacing:0px 10px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
 
-        <!-- 2025: CHyLL -->
-  <!-- <tr onmouseout="liu2025ego_stop()" onmouseover="liu2025ego_start()" bgcolor="#ffffff">
-    <td style="padding:16px;width:20%;vertical-align:middle">
-      <div class="one">
-        <img src='data/chyll.png' width="160">
-      </div>
-      <script type="text/javascript">
-        function liu2025ego_start(){document.getElementById('liu2025ego_video').style.opacity="1";}
-        function liu2025ego_stop(){document.getElementById('liu2025ego_video').style.opacity="0";}
-        liu2025ego_stop();
-      </script>
-    </td>
-    <td style="padding:8px;width:80%;vertical-align:middle">
-      <a href="https://openreview.net/pdf?id=y1G0X3cnPd"><span class="papertitle">CHyLL: Learning Continuous Neural Representations of Hybrid Systems
-</span></a>
-      <br>
-      <strong>Sangli Teng</strong>, Hang Liu, Jingyu Song, Koushil Sreenath
-      <br>
-      <em>In submission</em>
-      <br>
-      <p></p>
-      <p>Learning a geometric description of hybrid systems from time series data.</p>
-    </td>
-  </tr>
- -->
-
-   <!-- 2025: Ego-Vision World Model -->
   <tr bgcolor="#ffffd0">
     <td style="padding:16px;width:20%;vertical-align:middle">
-      <div class="thumb">
-        <video autoplay muted loop playsinline preload="metadata" poster="data/ICRA2026.png">
-          <source src="data\run_anim.mp4" type="video/mp4">
-        </video>
+      <div class="thumb" style="width:200px">
+        <img src="data/without_ce_bb_1d_gmm_clouds.gif" alt="Stochastic hybrid system animation" style="width:100%;height:auto;display:block;border-radius:8px">
       </div>
     </td>
     <td style="padding:8px;width:80%;vertical-align:middle">
-      <a href=""><span class="papertitle">Learning Continuous Neural Representations for Stochastic Hybrid Systems</span></a>
+      <a href="https://arxiv.org/pdf/2609.38893"><span class="papertitle">Learning Continuous Neural Representations for Stochastic Hybrid Systems</span></a>
       <br>
       <strong>Sangli Teng</strong>, Hang Liu, Koushil Sreenath
       <br>
@@ -168,8 +132,6 @@
       <p>A continuous latent SDE can learn stochastic hybrid systems.</p>
     </td>
   </tr>
-
-
 
   <tr bgcolor="#ffffd0">
     <td style="padding:16px;width:20%;vertical-align:middle">
@@ -184,17 +146,13 @@
       <strong>Sangli Teng</strong>, Ruiqi Zhang, Tzu-Yuan Lin, William A Clark, Mark Mueller, Ram Vasudevan, Maani Ghaffari*, Koushil Sreenath*
       <br>
       <em>In submission for future publications</em>
-      <!-- <br> -->
-      <!-- <em>Extension of RSS 2025 paper</em> -->
-      <!-- <strong><span style="color:red;">Best Paper Award, RSS 2026 workshop: The Geometry of Motion: Physics-Informed Structures for Learning and Control</span></strong>  -->
-      <!-- <br> -->
+
       <p></p>
       <p>A fast IPM solver dedicated for rigid bodies leveraging the Lie group structures.</p>
       <p>* Equal advising</p>
     </td>
   </tr>
 
-  
    <tr bgcolor="#ffffd0">
     <td style="padding:16px;width:20%;vertical-align:middle">
       <div class="one">
@@ -215,7 +173,6 @@
     </td>
   </tr>
 
-   <!-- 2025: CHyLL -->
   <tr bgcolor="#ffffd0">
     <td style="padding:16px;width:20%;vertical-align:middle">
       <div class="one">
@@ -234,7 +191,6 @@
     </td>
   </tr>
 
-  <!-- 2025: Ego-Vision World Model -->
   <tr bgcolor="#ffffff">
     <td style="padding:16px;width:20%;vertical-align:middle">
       <div class="thumb">
@@ -255,7 +211,6 @@
     </td>
   </tr>
 
-      <!-- 2025: Learning Hybrid Dynamics -->
   <tr bgcolor="#ffffff">
     <td style="padding:16px;width:20%;vertical-align:middle">
       <div class="one">
@@ -278,9 +233,6 @@
     </td>
   </tr>
 
-
-
-  <!-- 2025: MEMKF -->
   <tr bgcolor="#ffffd0">
     <td style="padding:16px;width:20%;vertical-align:middle">
       <div class="one">
@@ -307,8 +259,7 @@
       <p>Optimal Kalman-type filter for nonlinear non-Gaussian systems.</p>
     </td>
   </tr>
-  
-  <!-- 2025: T-Mech Invariant Filtering -->
+
   <tr bgcolor="#ffffff">
     <td style="padding:16px;width:20%;vertical-align:middle">
       <div class="one">
@@ -332,7 +283,6 @@
     </td>
   </tr>
 
-  <!-- 2025: Riemannian Direct Trajectory Optimization -->
   <tr bgcolor="#ffffd0">
     <td style="padding:16px;width:20%;vertical-align:middle">
       <div class="one">
@@ -356,7 +306,6 @@
     </td>
   </tr>
 
-  <!-- 2025: Discrete-Time Hybrid Automata Learning -->
   <tr bgcolor="#ffffd0">
     <td style="padding:16px;width:20%;vertical-align:middle">
       <div class="thumb">
@@ -378,7 +327,6 @@
     </td>
   </tr>
 
-  <!-- 2024: Metriplectic System -->
   <tr bgcolor="#ffffff">
     <td style="padding:16px;width:20%;vertical-align:middle">
       <div class="one">
@@ -401,7 +349,6 @@
     </td>
   </tr>
 
-  <!-- 2024: IJRR Convex Geometric Motion Planning -->
   <tr bgcolor="#ffffd0">
     <td style="padding:16px;width:20%;vertical-align:middle">
       <div class="one">
@@ -425,7 +372,6 @@
     </td>
   </tr>
 
-  <!-- 2023: RA-L Marine Vehicles -->
   <tr bgcolor="#ffffff">
     <td style="padding:16px;width:20%;vertical-align:middle">
       <div class="one">
@@ -449,7 +395,6 @@
     </td>
   </tr>
 
-  <!-- 2023: IROS Fully Proprioceptive -->
   <tr bgcolor="#ffffff">
     <td style="padding:16px;width:20%;vertical-align:middle">
       <div class="one">
@@ -472,31 +417,6 @@
     </td>
   </tr>
 
-  <!-- 2023: RSS Moment Relaxation -->
-  <!-- <tr bgcolor="#ffffd0">
-    <td style="padding:16px;width:20%;vertical-align:middle">
-      <div class="one">
-        <img src='data/ijrr.jpg' width="160">
-      </div>
-      <script type="text/javascript">
-        function teng2023rss_start(){document.getElementById('teng2023rss_video').style.opacity="1";}
-        function teng2023rss_stop(){document.getElementById('teng2023rss_video').style.opacity="0";}
-        teng2023rss_stop();
-      </script>
-    </td>
-    <td style="padding:8px;width:80%;vertical-align:middle">
-      <a href="https://doi.org/10.15607/RSS.2023.XIX.058"><span class="papertitle">Convex Geometric Motion Planning on Lie Groups Via Moment Relaxation</span></a>
-      <br>
-      <strong>Sangli Teng</strong>, Ashkan Jasour, Ram Vasudevan, Maani Ghaffari
-      <br>
-      <em>Robotics: Science and Systems (RSS)</em>, 2023, <strong><span style="color:red;">Best Paper Award Finalist</span></strong>
-      <br>
-      <p></p>
-      <p>Certifiably global optimal solutions for rigid body motion planning.</p>
-    </td>
-  </tr> -->
-
-  <!-- 2022: ACC Input Influence Matrix --> 
   <tr bgcolor="#ffffff">
     <td style="padding:16px;width:20%;vertical-align:middle">
       <div class="one">
@@ -509,7 +429,7 @@
     </td>
     <td style="padding:8px;width:80%;vertical-align:middle">
       <a href="https://ieeexplore.ieee.org/stamp/stamp.jsp?arnumber=9867513"><span class="papertitle">Input Influence Matrix Design for MIMO Discrete-Time Ultra-Local Model</span></a>
-      <!-- <span class="papertitle"></span> -->
+
       <br>
       <strong>Sangli Teng</strong>, Amit K. Sanyal, Ram Vasudevan, Anthony Bloch, Maani Ghaffari
       <br>
@@ -519,7 +439,6 @@
     </td>
   </tr>
 
-  <!-- 2022: CDC Lie Algebraic Cost --> 
   <tr bgcolor="#ffffd0">
     <td style="padding:16px;width:20%;vertical-align:middle">
       <div class="one">
@@ -533,7 +452,7 @@
     </td>
     <td style="padding:8px;width:80%;vertical-align:middle">
       <a href="https://ieeexplore.ieee.org/stamp/stamp.jsp?arnumber=9993143"><span class="papertitle">Lie Algebraic Cost Function Design for Control on Lie Groups</span></a>
-      <!-- <span class="papertitle"></span> -->
+
       <br>
       <strong>Sangli Teng</strong>, William Clark, Anthony Bloch, Ram Vasudevan, Maani Ghaffari
       <br>
@@ -543,7 +462,6 @@
     </td>
   </tr>
 
-  <!-- 2022: IROS Error-State MPC on Lie Groups --> 
   <tr bgcolor="#ffffff">
     <td style="padding:16px;width:20%;vertical-align:middle">
       <div class="one">
@@ -556,7 +474,7 @@
       </script>
     </td>
     <td style="padding:8px;width:80%;vertical-align:middle">
-      <!-- <span class="papertitle"></span> -->
+
       <a href="https://ieeexplore.ieee.org/stamp/stamp.jsp?arnumber=9981282"><span class="papertitle">An Error-State Model Predictive Control on Connected Matrix Lie Groups for Legged Robot Control</span></a>
       <br>
       <strong>Sangli Teng</strong>, Dianhao Chen, William Clark, Maani Ghaffari
@@ -567,7 +485,6 @@
     </td>
   </tr>
 
-  <!-- 2021: Toward Safety-Aware -->
   <tr bgcolor="#ffffff">
     <td style="padding:16px;width:20%;vertical-align:middle">
       <div class="one">
@@ -590,7 +507,6 @@
     </td>
   </tr>
 
-  <!-- 2021: ICRA IEKF Slippery --> 
   <tr bgcolor="#ffffd0">
     <td style="padding:16px;width:20%;vertical-align:middle">
       <div class="one">
@@ -603,7 +519,7 @@
       </script>
     </td>
     <td style="padding:8px;width:80%;vertical-align:middle">
-      <!-- <span class="papertitle"></span> -->
+
       <a href="https://ieeexplore.ieee.org/stamp/stamp.jsp?arnumber=9561313"><span class="papertitle">Legged Robot State Estimation in Slippery Environments Using Invariant Extended Kalman Filter With Velocity Update</span></a>
       <br>
       <strong>Sangli Teng</strong>, Mark Wilfried Mueller, Koushil Sreenath
@@ -615,35 +531,10 @@
   </tr>
 
 </tbody></table>
-
-<!-- <h2>Invited Talks</h2> -->
-                <ul>
-                  <!-- <li>Fast Lab, Zhejiang University, Oct 2025</li> -->
-                  <!-- <li>Berkeley Control Seminar, UC Berkeley, Oct 2025</li>
-                  <li>Agile Robot Control and Design (ARCAD) Lab, UMich, May 2025</li>
-                  <li>Vijay Kumar Lab, UPenn, May 2025</li>
-                  <li>Robotics and Automation System, HKUST-GZ, Nov 2024</li>
-                  <li>CLEAR Lab, SUSTech, Nov 2024</li>
-                  <li>CleAR Lab, UT Austin, Sep 2024</li>
-                  <li>Computational Robotics Group, Harvard, Mar 2024</li>
-                  <li>Hybrid Robotics Lab, UC Berkeley, Sep 2023</li> -->
-                  <!-- <ul> -->
-                  <!-- <li>[10/2025] Fast Lab, Zhejiang University</li>
-                  <li>[10/2025] Berkeley Control Seminar, UC Berkeley</li>
-                  <li>[05/2025] Agile Robot Control and Design (ARCAD) Lab, UMich</li>
-                  <li>[05/2025] Vijay Kumar Lab, UPenn</li>
-                  <li>[11/2024] Robotics and Automation System, HKUST-GZ</li>
-                  <li>[11/2024] CLEAR Lab, SUSTech</li>
-                  <li>[09/2024] CleAR Lab, UT Austin</li>
-                  <li>[03/2024] Computational Robotics Group, Harvard</li>
-                  <li>[09/2023] Hybrid Robotics Lab, UC Berkeley</li> -->
-                <!-- </ul> -->
-                </ul>
               </td>
             </tr>
           </tbody></table>
 
-          <!-- Footer / Attribution -->
           <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
             <tr>
               <td style="padding:0px">
