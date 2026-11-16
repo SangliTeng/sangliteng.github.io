@@ -11,6 +11,51 @@
     <link rel="stylesheet" type="text/css" href="stylesheet.css">
 
     <style>
+    :root {
+      --background-color: #fefbf5;
+      --main-color: #394661;
+      --link-color: #427e3e;
+      --link-color-hover: #292c1f;
+      --highlight-color: #b6274e;
+    }
+
+    body {
+      background: var(--background-color);
+      color: #333;
+    }
+
+    h2, h3, .name {
+      color: var(--main-color);
+      font-weight: 700;
+    }
+
+    a {
+      color: var(--link-color);
+    }
+
+    a:hover, a:focus-visible {
+      color: var(--link-color-hover);
+    }
+
+    .papertitle {
+      color: var(--main-color);
+      font-weight: 700;
+      line-height: 1.4;
+    }
+
+    .paper-link {
+      display: inline-block;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+
+    .publication-table tr {
+      background: transparent;
+    }
+
+    .publication-table td > span[style="color:red;"] {
+      color: var(--highlight-color) !important;
+    }
     h2 {
       margin: 0px 0 0px 0;  
       font-size: 1.45rem;
@@ -31,6 +76,87 @@
   text-decoration: none;
 }
 
+    .publication-topics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 0;
+      margin: 18px 0 24px;
+      line-height: 1.6;
+    }
+
+    .publication-topics button {
+      color: var(--link-color);
+      background: transparent;
+      border: 0;
+      border-radius: 0;
+      padding: 0;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .publication-topics button + button::before {
+      content: "/";
+      display: inline-block;
+      margin: 0 10px;
+      color: #777;
+      font-weight: normal;
+    }
+
+    .publication-topics button:hover {
+      text-decoration: underline;
+    }
+
+    .publication-topics button:focus-visible {
+      outline: 2px solid var(--link-color);
+      outline-offset: 3px;
+    }
+
+    .publication-topics button[aria-pressed="true"] {
+      color: #222;
+      font-weight: 600;
+    }
+
+    .publication-group[hidden] {
+      display: none;
+    }
+
+    .publication-group h3 {
+      margin: 24px 0 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #d9d6cf;
+      font-size: 1.15rem;
+      font-weight: 600;
+      scroll-margin-top: 20px;
+    }
+
+    @media (max-width: 600px) {
+      .publication-table,
+      .publication-table tbody,
+      .publication-table tr,
+      .publication-table td {
+        display: block;
+        width: 100% !important;
+        box-sizing: border-box;
+      }
+
+      .publication-table tr {
+        margin-bottom: 16px;
+      }
+
+      .publication-table td {
+        padding: 12px !important;
+      }
+
+      .publication-table .one,
+      .publication-table .thumb {
+        max-width: 100%;
+      }
+
+      .publication-table img {
+        max-width: 100%;
+        height: auto;
+      }
+    }
     </style>
 
   </head>
@@ -53,7 +179,7 @@
                 </p>
                 <p>
                   <p>
-                  I'm a postdoctoral researcher at the University of California, Berkeley, advised by 
+                  I'm a postdoctoral scholar at the University of California, Berkeley, advised by 
                   <a href="https://me.berkeley.edu/people/koushil-sreenath/">Prof. Koushil Sreenath</a>.
                   I received my Ph.D. in Robotics from the University of Michigan in May 2025, advised by 
                   <a href="https://robotics.umich.edu/people/faculty/maani-ghaffari/">Prof. Maani Ghaffari</a> and 
@@ -80,9 +206,12 @@
           <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
               <tr>
               <td style="padding:16px;width:100%;vertical-align:middle">
-                <h2>Research</h2>
+                <h2>Research Vision</h2>
                 <p>
-                   I design geometric algorithms with certifiable performance guarantees for autonomous systems. 
+                  <strong>My research vision is to create future autonomous systems whose behaviors can be reliably predicted, regulated, and understood by humans.</strong>
+                </p>
+                <p>
+                  To realize this vision, I exploit geometric structure to reformulate challenging problems in decision-making, state estimation, and machine learning into tractable forms, enabling algorithms that simultaneously achieve <em>efficiency</em>, <em>certifiability</em>, and <em>interpretability</em>.
                 </p>
               </td>
             </tr>
@@ -113,177 +242,39 @@
               <td style="padding:16px;width:100%;vertical-align:middle">
                 <h2>Selected Publications</h2>
 
-<table style="width:100%;border:0px;border-spacing:0px 10px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
+<nav class="publication-topics" aria-label="Publication topics">
+  <button type="button" aria-controls="panel-geometric-control" aria-pressed="true">Geometric Control</button>
+  <button type="button" aria-controls="panel-probabilistic-state-estimation" aria-pressed="false">Probabilistic State Estimation</button>
+  <button type="button" aria-controls="panel-learning-dynamical-systems" aria-pressed="false">Learning Dynamical Systems</button>
+  <button type="button" aria-controls="panel-robot-autonomy" aria-pressed="false">Robot Autonomy</button>
+</nav>
 
-  <tr bgcolor="#ffffd0">
-    <td style="padding:16px;width:20%;vertical-align:middle">
-      <div class="thumb" style="width:200px">
-        <img src="data/without_ce_bb_1d_gmm_clouds.gif" alt="Stochastic hybrid system animation" style="width:100%;height:auto;display:block;border-radius:8px">
-      </div>
-    </td>
-    <td style="padding:8px;width:80%;vertical-align:middle">
-      <a href="https://arxiv.org/pdf/2609.38893"><span class="papertitle">Learning Continuous Neural Representations for Stochastic Hybrid Systems</span></a>
-      <br>
-      <strong>Sangli Teng</strong>, Hang Liu, Koushil Sreenath
-      <br>
-      <em>In submussion for future publications</em>
-      <br>
-      <p></p>
-      <p>A continuous latent SDE can learn stochastic hybrid systems.</p>
-    </td>
-  </tr>
-
-  <tr bgcolor="#ffffd0">
+<section class="publication-group" id="panel-geometric-control" aria-labelledby="geometric-control">
+  <h3 id="geometric-control">Geometric Control</h3>
+<table class="publication-table" style="width:100%;border:0px;border-spacing:0px 10px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
+<!-- Yellow highlight disabled: bgcolor="#ffffd0" -->
+  <tr>
     <td style="padding:16px;width:20%;vertical-align:middle">
       <div class="one">
         <img src='data/powerloop.png' width="180">
       </div>
     </td>
     <td style="padding:8px;width:80%;vertical-align:middle">
-      <a href="https://arxiv.org/abs/2606.10579"><span class="papertitle">LieIPM: Lie Group Interior Point Method for Direct Trajectory Optimization of Rigid Bodies
-</span></a>
+      <strong class="papertitle">LieIPM: Lie Group Interior Point Method for Direct Trajectory Optimization of Rigid Bodies</strong>
       <br>
       <strong>Sangli Teng</strong>, Ruiqi Zhang, Tzu-Yuan Lin, William A Clark, Mark Mueller, Ram Vasudevan, Maani Ghaffari*, Koushil Sreenath*
       <br>
-      <em>In submission for future publications</em>
-
+      <em>Conditionally accepted to the International Journal of Robotics Research (IJRR)</em> <a class="paper-link" href="https://arxiv.org/abs/2606.10579" aria-label="Link to LieIPM: Lie Group Interior Point Method for Direct Trajectory Optimization of Rigid Bodies" title="Open paper">&#x1F517;</a>
+      <br>
+      <em>Robotics: Science and Systems (RSS)</em>, 2025 <a class="paper-link" href="https://www.roboticsproceedings.org/rss21/p120.pdf" aria-label="Open RSS 2025 paper" title="Open RSS paper">&#x1F517;</a>
+      <br>
       <p></p>
-      <p>A fast IPM solver dedicated for rigid bodies leveraging the Lie group structures.</p>
+      <p><em>TL;DR:</em> A fast nonlinear optimization solver dedicated to rigid bodies.</p>
       <p>* Equal advising</p>
     </td>
   </tr>
-
-   <tr bgcolor="#ffffd0">
-    <td style="padding:16px;width:20%;vertical-align:middle">
-      <div class="one">
-        <img src='data/icml-homepage-teaser.jpg' width="180">
-      </div>
-    </td>
-    <td style="padding:8px;width:80%;vertical-align:middle">
-      <a href="https://openreview.net/forum?id=jk66MtkUS1"><span class="papertitle">Embedding Hybrid Systems into Continuous Latent Vector Fields</span></a>
-      <br>
-      <strong>Sangli Teng</strong>, Hang Liu, Koushil Sreenath
-      <br>
-      <em>International Conference on Machine Learning (ICML) 2026</em>
-      <br>
-      <span style="color:red;">Best Paper Award, RSS 2026 workshop: The Geometry of Motion: Physics-Informed Structures for Learning and Control</span>
-      <br>
-      <p></p>
-      <p>Hybrid systems can be described by continuous ODEs.</p>
-    </td>
-  </tr>
-
-  <tr bgcolor="#ffffd0">
-    <td style="padding:16px;width:20%;vertical-align:middle">
-      <div class="one">
-        <img src='data/chyll_2026.jpg' width="180">
-      </div>
-    </td>
-    <td style="padding:8px;width:80%;vertical-align:middle">
-      <a href="https://openreview.net/pdf?id=xK4WQnf7Yj"><span class="papertitle">CHyLL: Learning Continuous Neural Representations of Hybrid Systems</span></a>
-      <br>
-      <strong>Sangli Teng</strong>, Hang Liu, Jingyu Song, Koushil Sreenath
-      <br>
-      <em>Transactions on Machine Learning Research (TMLR)</em>
-      <br>
-      <p></p>
-      <p>The flow of hybrid system admit a higher-dimensional continuous representation.</p>
-    </td>
-  </tr>
-
-  <tr bgcolor="#ffffff">
-    <td style="padding:16px;width:20%;vertical-align:middle">
-      <div class="thumb">
-        <video autoplay muted loop playsinline preload="metadata" poster="data/ICRA2026.png">
-          <source src="data/ego-vcp.mp4" type="video/mp4">
-        </video>
-      </div>
-    </td>
-    <td style="padding:8px;width:80%;vertical-align:middle">
-      <a href="https://ego-vcp.github.io/"><span class="papertitle">Ego-Vision World Model for Humanoid Contact Planning</span></a>
-      <br>
-      Hang Liu, Yuman Gao, <strong>Sangli Teng</strong>, Yufeng Chi, Yakun Sophia Shao, Zhongyu Li, Maani Ghaffari, Koushil Sreenath
-      <br>
-      <em>IEEE International Conference on Robotics and Automation (ICRA)</em>, 2026
-      <br>
-      <p></p>
-      <p>A vision-conditioned world model for humanoid contact-rich motion planning.</p>
-    </td>
-  </tr>
-
-  <tr bgcolor="#ffffff">
-    <td style="padding:16px;width:20%;vertical-align:middle">
-      <div class="one">
-      </div>
-      <script type="text/javascript">
-        function iwasaki2025learning_start(){document.getElementById('iwasaki2025learning_video').style.opacity="1";}
-        function iwasaki2025learning_stop(){document.getElementById('iwasaki2025learning_video').style.opacity="0";}
-        iwasaki2025learning_stop();
-      </script>
-    </td>
-    <td style="padding:8px;width:80%;vertical-align:middle">
-      <a href="https://arxiv.org/abs/2509.24157"><span class="papertitle">Learning Hybrid Dynamics Via Convex Optimizations</span></a>
-      <br>
-      Kaito Iwasaki, <strong>Sangli Teng</strong>, Anthony Bloch, Maani Ghaffari
-      <br>
-      <em>American Conrol Conference (ACC)</em>, 2026
-      <br>
-      <p></p>
-      <p>Convex optimization-based identification of hybrid dynamical systems.</p>
-    </td>
-  </tr>
-
-  <tr bgcolor="#ffffd0">
-    <td style="padding:16px;width:20%;vertical-align:middle">
-      <div class="one">
-        <img src='data/GMKF.png' width="160">
-      </div>
-      <script type="text/javascript">
-        function teng2025max_start(){document.getElementById('teng2025max_video').style.opacity="1";}
-        function teng2025max_stop(){document.getElementById('teng2025max_video').style.opacity="0";}
-        teng2025max_stop();
-      </script>
-    </td>
-    <td style="padding:8px;width:80%;vertical-align:middle">
-      <a href="https://openreview.net/forum?id=RGViRzEeme"><span class="papertitle">Max Entropy Moment Kalman Filter for Polynomial Systems With Arbitrary Noise</span></a>
-      <br>
-      <strong>Sangli Teng</strong>, Harry Zhang, David Jin, Ashkan Jasour, Ram Vasudevan, Maani Ghaffari, Luca Carlone
-      <br>
-      <em>Advances in Neural Information Processing Systems  (NeurIPS)</em> 2025
-      <br>
-      <span style="color:red;">Most Popular Poster Award, RSS 2025 Equivariant Systems Workshop</span>
-      <br>
-      <span style="color:red;">Best Paper Award 2025 Finalist, IEEE RAS TC on Optimization for Robotics</span>
-      <br>
-      <p></p>
-      <p>Optimal Kalman-type filter for nonlinear non-Gaussian systems.</p>
-    </td>
-  </tr>
-
-  <tr bgcolor="#ffffff">
-    <td style="padding:16px;width:20%;vertical-align:middle">
-      <div class="one">
-        <img src='data/tmech.jpg' width="160">
-      </div>
-      <script type="text/javascript">
-        function he2025invariant_start(){document.getElementById('he2025invariant_video').style.opacity="1";}
-        function he2025invariant_stop(){document.getElementById('he2025invariant_video').style.opacity="0";}
-        he2025invariant_stop();
-      </script>
-    </td>
-    <td style="padding:8px;width:80%;vertical-align:middle">
-      <a href="https://www.thetracelab.com/uploads/1/1/3/0/113094493/he2025tmech.pdf"><span class="papertitle">Invariant Filtering for Full-State Estimation of Ground Robots in Non-Inertial Environments</span></a>
-      <br>
-      Zijian He, <strong>Sangli Teng</strong>, Tzu-Yuan Lin, Maani Ghaffari, Yan Gu
-      <br>
-      <em>IEEE/ASME Transactions on Mechatronics</em>, 2025
-      <br>
-      <p></p>
-      <p>State estimation for legged robot on moving platforms.</p>
-    </td>
-  </tr>
-
-  <tr bgcolor="#ffffd0">
+<!-- Yellow highlight disabled: bgcolor="#ffffd0" -->
+  <!-- <tr>
     <td style="padding:16px;width:20%;vertical-align:middle">
       <div class="one">
         <img src='data/IPM.jpg' width="160">
@@ -295,61 +286,18 @@
       </script>
     </td>
     <td style="padding:8px;width:80%;vertical-align:middle">
-      <a href="https://www.roboticsproceedings.org/rss21/p120.pdf"><span class="papertitle">Riemannian Direct Trajectory Optimization of Rigid Bodies on Matrix Lie Groups</span></a>
+      <strong class="papertitle">Riemannian Direct Trajectory Optimization of Rigid Bodies on Matrix Lie Groups</strong>
       <br>
       <strong>Sangli Teng</strong>, Tzu-Yuan Lin, William A. Clark, Ram Vasudevan, Maani Ghaffari
       <br>
-      <em>Robotics: Science and Systems (RSS)</em>, 2025
+      <em>Robotics: Science and Systems (RSS)</em>, 2025 <a class="paper-link" href="https://www.roboticsproceedings.org/rss21/p120.pdf" aria-label="Link to Riemannian Direct Trajectory Optimization of Rigid Bodies on Matrix Lie Groups" title="Open paper">&#x1F517;</a>
       <br>
       <p></p>
-      <p>Constrained singularity-free on-manifold optimization for rigid bodies.</p>
+      <p><em>TL;DR:</em> Constrained singularity-free on-manifold optimization for rigid bodies.</p>
     </td>
-  </tr>
-
-  <tr bgcolor="#ffffd0">
-    <td style="padding:16px;width:20%;vertical-align:middle">
-      <div class="thumb">
-        <video autoplay muted loop playsinline preload="metadata" poster="data/dog-skate.png">
-          <source src="data/skatedog.mp4" type="video/mp4">
-          您的浏览器不支持 HTML5 视频。
-        </video>
-      </div>
-    </td>
-    <td style="padding:8px;width:80%;vertical-align:middle">
-      <a href="https://umich-curly.github.io/DHAL/"><span class="papertitle">Discrete-Time Hybrid Automata Learning: Legged Locomotion Meets Skateboarding</span></a>
-      <br>
-      Hang Liu, <strong>Sangli Teng</strong>, Ben Liu, Wei Zhang, Maani Ghaffari
-      <br>
-      <em>Robotics: Science and Systems (RSS)</em>, 2025
-      <br>
-      <p></p>
-      <p>Learning hybrid systems as the inductive bias for interpretible reinforcement learning.</p>
-    </td>
-  </tr>
-
-  <tr bgcolor="#ffffff">
-    <td style="padding:16px;width:20%;vertical-align:middle">
-      <div class="one">
-      </div>
-      <script type="text/javascript">
-        function teng2024generalized_start(){document.getElementById('teng2024generalized_video').style.opacity="1";}
-        function teng2024generalized_stop(){document.getElementById('teng2024generalized_video').style.opacity="0";}
-        teng2024generalized_stop();
-      </script>
-    </td>
-    <td style="padding:8px;width:80%;vertical-align:middle">
-      <a href="https://arxiv.org/abs/2410.06233"><span class="papertitle">A Generalized Metriplectic System Via Free Energy and System Identification Via Bilevel Convex Optimization</span></a>
-      <br>
-      <strong>Sangli Teng</strong>, Kaito Iwasaki, William Clark, Xihang Yu, Anthony Bloch, Ram Vasudevan, Maani Ghaffari
-      <br>
-      <em>American Conrol Conference (ACC)</em>, 2025
-      <br>
-      <p></p>
-      <p>Bilevel system identification of a symmetric structure for Hamiltonian systems.</p>
-    </td>
-  </tr>
-
-  <tr bgcolor="#ffffd0">
+  </tr> -->
+<!-- Yellow highlight disabled: bgcolor="#ffffd0" -->
+  <tr>
     <td style="padding:16px;width:20%;vertical-align:middle">
       <div class="one">
         <img src='data/ijrr.jpg' width="160">
@@ -361,18 +309,17 @@
       </script>
     </td> 
     <td style="padding:8px;width:80%;vertical-align:middle">
-      <a href="https://journals.sagepub.com/doi/full/10.1177/02783649241296160"><span class="papertitle">Convex Geometric Motion Planning of Multi-Body Systems on Lie Groups Via Variational Integrators and Sparse Moment Relaxation</span></a>
+      <strong class="papertitle">Convex Geometric Motion Planning of Multi-Body Systems on Lie Groups Via Variational Integrators and Sparse Moment Relaxation</strong>
       <br>
       <strong>Sangli Teng</strong>, Ashkan Jasour, Ram Vasudevan, Maani Ghaffari
       <br>
-      <em>International Journal of Robotics Research (IJRR)</em>
+      <em>International Journal of Robotics Research (IJRR)</em> <a class="paper-link" href="https://journals.sagepub.com/doi/full/10.1177/02783649241296160" aria-label="Link to Convex Geometric Motion Planning of Multi-Body Systems on Lie Groups Via Variational Integrators and Sparse Moment Relaxation" title="Open paper">&#x1F517;</a>
       <br>
       <span style="color:red;">RSS 2023 Best Paper Award Finalist</span>
-      <p>Plan full rigid body motion with verifiable global optimality and feasbility.</p>
+      <p><em>TL;DR:</em> Plan rigid body motion with verifiable global optimality and feasbility.</p>
     </td>
   </tr>
-
-  <tr bgcolor="#ffffff">
+<tr bgcolor="#ffffff">
     <td style="padding:16px;width:20%;vertical-align:middle">
       <div class="one">
         <img src='data/boat.jpg' width="160">
@@ -384,62 +331,19 @@
       </script>
     </td>
     <td style="padding:8px;width:80%;vertical-align:middle">
-      <a href="https://doi.org/10.1109/LRA.2023.3328450"><span class="papertitle">Convex Geometric Trajectory Tracking Using Lie Algebraic MPC for Autonomous Marine Vehicles</span></a>
+      <strong class="papertitle">Convex Geometric Trajectory Tracking Using Lie Algebraic MPC for Autonomous Marine Vehicles</strong>
       <br>
       Junwoo Jang, <strong>Sangli Teng</strong>, Maani Ghaffari
       <br>
-      <em>IEEE Robotics and Automation Letters (RA-L)</em>, 2023
+      <em>IEEE Robotics and Automation Letters (RA-L)</em>, 2023 <a class="paper-link" href="https://doi.org/10.1109/LRA.2023.3328450" aria-label="Link to Convex Geometric Trajectory Tracking Using Lie Algebraic MPC for Autonomous Marine Vehicles" title="Open paper">&#x1F517;</a>
       <br>
       <p></p>
-      <p>A QP-based MPC for surface vehicle trajectory tracking.</p>
+      <p><em>TL;DR:</em> A fast QP-based MPC for surface vehicle trajectory tracking.</p>
     </td>
   </tr>
 
-  <tr bgcolor="#ffffff">
-    <td style="padding:16px;width:20%;vertical-align:middle">
-      <div class="one">
-        <img src='data/iros-car.png' width="160">
-      </div>
-      <script type="text/javascript">
-        function yu2023iros_start(){document.getElementById('yu2023iros_video').style.opacity="1";}
-        function yu2023iros_stop(){document.getElementById('yu2023iros_video').style.opacity="0";}
-        yu2023iros_stop();
-      </script>
-    </td>
-    <td style="padding:8px;width:80%;vertical-align:middle"> 
-      <a href="https://ieeexplore.ieee.org/document/10342519"><span class="papertitle">Fully Proprioceptive Slip-Velocity-Aware State Estimation for Mobile Robots Via Invariant Kalman Filtering and Disturbance Observer</span></a>
-      <br>
-      Xihang Yu, <strong>Sangli Teng</strong>, Theodor Chakhachiro, Wenzhe Tong, Tingjun Li, Tzu-Yuan Lin, Sarah Koehler, Manuel Ahumada, Jeffrey M. Walls, Maani Ghaffari
-      <br>
-      <em>IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)</em>, 2023
-      <p></p>
-      <p>Fuse wheel kinematics and disturbance model for slip detection of ground vehicle.</p>
-    </td>
-  </tr>
-
-  <tr bgcolor="#ffffff">
-    <td style="padding:16px;width:20%;vertical-align:middle">
-      <div class="one">
-      </div>
-      <script type="text/javascript">
-        function teng2022acc_start(){document.getElementById('teng2022acc_video').style.opacity="1";}
-        function teng2022acc_stop(){document.getElementById('teng2022acc_video').style.opacity="0";}
-        teng2022acc_stop();
-      </script>
-    </td>
-    <td style="padding:8px;width:80%;vertical-align:middle">
-      <a href="https://ieeexplore.ieee.org/stamp/stamp.jsp?arnumber=9867513"><span class="papertitle">Input Influence Matrix Design for MIMO Discrete-Time Ultra-Local Model</span></a>
-
-      <br>
-      <strong>Sangli Teng</strong>, Amit K. Sanyal, Ram Vasudevan, Anthony Bloch, Maani Ghaffari
-      <br>
-      <em>American Control Conference (ACC)</em>, 2022
-      <p></p>
-      <p>Model-free tracking control of fully-actuated systems.</p>
-    </td>
-  </tr>
-
-  <tr bgcolor="#ffffd0">
+<!-- Yellow highlight disabled: bgcolor="#ffffd0" -->
+  <tr>
     <td style="padding:16px;width:20%;vertical-align:middle">
       <div class="one">
         <img src='data/lie-cost.png' width="160">
@@ -451,63 +355,96 @@
       </script>
     </td>
     <td style="padding:8px;width:80%;vertical-align:middle">
-      <a href="https://ieeexplore.ieee.org/stamp/stamp.jsp?arnumber=9993143"><span class="papertitle">Lie Algebraic Cost Function Design for Control on Lie Groups</span></a>
+      <strong class="papertitle">Lie Algebraic Cost Function Design for Control on Lie Groups</strong>
 
       <br>
       <strong>Sangli Teng</strong>, William Clark, Anthony Bloch, Ram Vasudevan, Maani Ghaffari
       <br>
-      <em>IEEE Conference on Decision and Control (CDC)</em>, 2022
+      <em>IEEE Conference on Decision and Control (CDC)</em>, 2022 <a class="paper-link" href="https://ieeexplore.ieee.org/stamp/stamp.jsp?arnumber=9993143" aria-label="Link to Lie Algebraic Cost Function Design for Control on Lie Groups" title="Open paper">&#x1F517;</a>
       <p></p>
-      <p>Geodesic-based symmetry-preserving cost function design on matrix Lie groups.</p>
+      <p><em>TL;DR:</em> A symmetry-preserving cost function design on matrix Lie groups.</p>
     </td>
   </tr>
 
-  <tr bgcolor="#ffffff">
+
+</tbody></table>
+</section>
+
+<section class="publication-group" id="panel-probabilistic-state-estimation" aria-labelledby="probabilistic-state-estimation" hidden>
+  <h3 id="probabilistic-state-estimation">Probabilistic State Estimation</h3>
+<table class="publication-table" style="width:100%;border:0px;border-spacing:0px 10px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
+<!-- Yellow highlight disabled: bgcolor="#ffffd0" -->
+  <tr>
     <td style="padding:16px;width:20%;vertical-align:middle">
       <div class="one">
-        <img src='data/IROS2022.jpg' width="160">
+        <img src='data/GMKF.png' width="160">
       </div>
       <script type="text/javascript">
-        function teng2022iros_start(){document.getElementById('teng2022iros_video').style.opacity="1";}
-        function teng2022iros_stop(){document.getElementById('teng2022iros_video').style.opacity="0";}
-        teng2022iros_stop();
+        function teng2025max_start(){document.getElementById('teng2025max_video').style.opacity="1";}
+        function teng2025max_stop(){document.getElementById('teng2025max_video').style.opacity="0";}
+        teng2025max_stop();
       </script>
     </td>
     <td style="padding:8px;width:80%;vertical-align:middle">
-
-      <a href="https://ieeexplore.ieee.org/stamp/stamp.jsp?arnumber=9981282"><span class="papertitle">An Error-State Model Predictive Control on Connected Matrix Lie Groups for Legged Robot Control</span></a>
+      <strong class="papertitle">Max Entropy Moment Kalman Filter for Polynomial Systems With Arbitrary Noise</strong>
       <br>
-      <strong>Sangli Teng</strong>, Dianhao Chen, William Clark, Maani Ghaffari
+      <strong>Sangli Teng</strong>, Harry Zhang, David Jin, Ashkan Jasour, Ram Vasudevan, Maani Ghaffari, Luca Carlone
       <br>
-      <em>IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)</em>, 2022
+      <em>Advances in Neural Information Processing Systems  (NeurIPS)</em> 2025 <a class="paper-link" href="https://openreview.net/forum?id=RGViRzEeme" aria-label="Link to Max Entropy Moment Kalman Filter for Polynomial Systems With Arbitrary Noise" title="Open paper">&#x1F517;</a>
+      <br>
+      <span style="color:red;">Most Popular Poster Award, RSS 2025 Equivariant Systems Workshop</span>
+      <br>
+      <span style="color:red;">Best Paper Award 2025 Finalist, IEEE RAS TC on Optimization for Robotics</span>
+      <br>
       <p></p>
-      <p>Error-state MPC for legged robot trajectory tracking.</p>
+      <p><em>TL;DR:</em> Optimal Kalman-type filter for nonlinear non-Gaussian systems.</p>
     </td>
   </tr>
-
-  <tr bgcolor="#ffffff">
+<tr bgcolor="#ffffff">
     <td style="padding:16px;width:20%;vertical-align:middle">
       <div class="one">
-        <img src='data/iig.png' width="160">
+        <img src='data/tmech.jpg' width="160">
       </div>
       <script type="text/javascript">
-        function teng2021toward_start(){document.getElementById('teng2021toward_video').style.opacity="1";}
-        function teng2021toward_stop(){document.getElementById('teng2021toward_video').style.opacity="0";}
-        teng2021toward_stop();
+        function he2025invariant_start(){document.getElementById('he2025invariant_video').style.opacity="1";}
+        function he2025invariant_stop(){document.getElementById('he2025invariant_video').style.opacity="0";}
+        he2025invariant_stop();
       </script>
     </td>
     <td style="padding:8px;width:80%;vertical-align:middle">
-      <a href="https://arxiv.org/abs/2103.14252"><span class="papertitle">Toward Safety-Aware Informative Motion Planning for Legged Robots</span></a>
+      <strong class="papertitle">Invariant Filtering for Full-State Estimation of Ground Robots in Non-Inertial Environments</strong>
       <br>
-      <strong>Sangli Teng</strong>, Yukai Gong, Jessy W. Grizzle, Maani Ghaffari
+      Zijian He, <strong>Sangli Teng</strong>, Tzu-Yuan Lin, Maani Ghaffari, Yan Gu
       <br>
+      <em>IEEE/ASME Transactions on Mechatronics</em>, 2025 <a class="paper-link" href="https://www.thetracelab.com/uploads/1/1/3/0/113094493/he2025tmech.pdf" aria-label="Link to Invariant Filtering for Full-State Estimation of Ground Robots in Non-Inertial Environments" title="Open paper">&#x1F517;</a>
       <br>
       <p></p>
-      <p>Combining safety awareness and information gain in motion planning for legged robots.</p>
+      <p><em>TL;DR:</em> State estimation for legged robot on moving platforms.</p>
     </td>
   </tr>
-
-  <tr bgcolor="#ffffd0">
+<tr bgcolor="#ffffff">
+    <td style="padding:16px;width:20%;vertical-align:middle">
+      <div class="one">
+        <img src='data/iros-car.png' width="160">
+      </div>
+      <script type="text/javascript">
+        function yu2023iros_start(){document.getElementById('yu2023iros_video').style.opacity="1";}
+        function yu2023iros_stop(){document.getElementById('yu2023iros_video').style.opacity="0";}
+        yu2023iros_stop();
+      </script>
+    </td>
+    <td style="padding:8px;width:80%;vertical-align:middle"> 
+      <strong class="papertitle">Fully Proprioceptive Slip-Velocity-Aware State Estimation for Mobile Robots Via Invariant Kalman Filtering and Disturbance Observer</strong>
+      <br>
+      Xihang Yu, <strong>Sangli Teng</strong>, Theodor Chakhachiro, Wenzhe Tong, Tingjun Li, Tzu-Yuan Lin, Sarah Koehler, Manuel Ahumada, Jeffrey M. Walls, Maani Ghaffari
+      <br>
+      <em>IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)</em>, 2023 <a class="paper-link" href="https://ieeexplore.ieee.org/document/10342519" aria-label="Link to Fully Proprioceptive Slip-Velocity-Aware State Estimation for Mobile Robots Via Invariant Kalman Filtering and Disturbance Observer" title="Open paper">&#x1F517;</a>
+      <p></p>
+      <p><em>TL;DR:</em> Fuse wheel kinematics and disturbance model for slip detection of ground vehicle.</p>
+    </td>
+  </tr>
+<!-- Yellow highlight disabled: bgcolor="#ffffd0" -->
+  <tr>
     <td style="padding:16px;width:20%;vertical-align:middle">
       <div class="one">
         <img src='data/icra2021.png' width="160">
@@ -520,17 +457,231 @@
     </td>
     <td style="padding:8px;width:80%;vertical-align:middle">
 
-      <a href="https://ieeexplore.ieee.org/stamp/stamp.jsp?arnumber=9561313"><span class="papertitle">Legged Robot State Estimation in Slippery Environments Using Invariant Extended Kalman Filter With Velocity Update</span></a>
+      <strong class="papertitle">Legged Robot State Estimation in Slippery Environments Using Invariant Extended Kalman Filter With Velocity Update</strong>
       <br>
       <strong>Sangli Teng</strong>, Mark Wilfried Mueller, Koushil Sreenath
       <br>
-      <em>IEEE International Conference on Robotics and Automation (ICRA)</em>, 2021
+      <em>IEEE International Conference on Robotics and Automation (ICRA)</em>, 2021 <a class="paper-link" href="https://ieeexplore.ieee.org/stamp/stamp.jsp?arnumber=9561313" aria-label="Link to Legged Robot State Estimation in Slippery Environments Using Invariant Extended Kalman Filter With Velocity Update" title="Open paper">&#x1F517;</a>
       <p></p>
-      <p>Fuse vision and kinematics for legged robot state estimation.</p>
+      <p><em>TL;DR:</em> Fuse vision and kinematics for legged robot state estimation.</p>
     </td>
   </tr>
-
 </tbody></table>
+</section>
+
+<section class="publication-group" id="panel-learning-dynamical-systems" aria-labelledby="learning-dynamical-systems" hidden>
+  <h3 id="learning-dynamical-systems">Learning Dynamical Systems</h3>
+<table class="publication-table" style="width:100%;border:0px;border-spacing:0px 10px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
+<!-- Yellow highlight disabled: bgcolor="#ffffd0" -->
+  <tr>
+    <td style="padding:16px;width:20%;vertical-align:middle">
+      <div class="thumb" style="width:200px">
+        <img src="data/without_ce_bb_1d_gmm_clouds.gif" alt="Stochastic hybrid system animation" style="width:100%;height:auto;display:block;border-radius:8px">
+      </div>
+    </td>
+    <td style="padding:8px;width:80%;vertical-align:middle">
+      <strong class="papertitle">Learning Continuous Neural Representations for Stochastic Hybrid Systems</strong>
+      <br>
+      <strong>Sangli Teng</strong>, Hang Liu, Koushil Sreenath
+      <br>
+      <em>In submussion for future publications</em> <a class="paper-link" href="https://arxiv.org/pdf/2609.38893" aria-label="Link to Learning Continuous Neural Representations for Stochastic Hybrid Systems" title="Open paper">&#x1F517;</a>
+      <br>
+      <p></p>
+      <p><em>TL;DR:</em> A continuous latent SDE can learn stochastic hybrid systems.</p>
+    </td>
+  </tr>
+<!-- Yellow highlight disabled: bgcolor="#ffffd0" -->
+  <tr>
+    <td style="padding:16px;width:20%;vertical-align:middle">
+      <div class="one">
+        <img src='data/icml-homepage-teaser.jpg' width="180">
+      </div>
+    </td>
+    <td style="padding:8px;width:80%;vertical-align:middle">
+      <strong class="papertitle">Embedding Hybrid Systems into Continuous Latent Vector Fields</strong>
+      <br>
+      <strong>Sangli Teng</strong>, Hang Liu, Koushil Sreenath
+      <br>
+      <em>International Conference on Machine Learning (ICML) 2026</em> <a class="paper-link" href="https://openreview.net/forum?id=jk66MtkUS1" aria-label="Link to Embedding Hybrid Systems into Continuous Latent Vector Fields" title="Open paper">&#x1F517;</a>
+      <br>
+      <span style="color:red;">Best Paper Award, RSS 2026 workshop: The Geometry of Motion: Physics-Informed Structures for Learning and Control</span>
+      <br>
+      <p></p>
+      <p><em>TL;DR:</em> Hybrid systems can be described by continuous ODEs.</p>
+    </td>
+  </tr>
+<!-- Yellow highlight disabled: bgcolor="#ffffd0" -->
+  <tr>
+    <td style="padding:16px;width:20%;vertical-align:middle">
+      <div class="one">
+        <img src='data/chyll_2026.jpg' width="180">
+      </div>
+    </td>
+    <td style="padding:8px;width:80%;vertical-align:middle">
+      <strong class="papertitle">CHyLL: Learning Continuous Neural Representations of Hybrid Systems</strong>
+      <br>
+      <strong>Sangli Teng</strong>, Hang Liu, Jingyu Song, Koushil Sreenath
+      <br>
+      <em>Transactions on Machine Learning Research (TMLR)</em> <a class="paper-link" href="https://openreview.net/pdf?id=xK4WQnf7Yj" aria-label="Link to CHyLL: Learning Continuous Neural Representations of Hybrid Systems" title="Open paper">&#x1F517;</a>
+      <br>
+      <p></p>
+      <p><em>TL;DR:</em> The flow of hybrid system admit a higher-dimensional continuous representation.</p>
+    </td>
+  </tr>
+<tr bgcolor="#ffffff">
+    <td style="padding:16px;width:20%;vertical-align:middle">
+      <div class="one">
+      </div>
+      <script type="text/javascript">
+        function iwasaki2025learning_start(){document.getElementById('iwasaki2025learning_video').style.opacity="1";}
+        function iwasaki2025learning_stop(){document.getElementById('iwasaki2025learning_video').style.opacity="0";}
+        iwasaki2025learning_stop();
+      </script>
+    </td>
+    <td style="padding:8px;width:80%;vertical-align:middle">
+      <strong class="papertitle">Learning Hybrid Dynamics Via Convex Optimizations</strong>
+      <br>
+      Kaito Iwasaki, <strong>Sangli Teng</strong>, Anthony Bloch, Maani Ghaffari
+      <br>
+      <em>American Conrol Conference (ACC)</em>, 2026 <a class="paper-link" href="https://arxiv.org/abs/2509.24157" aria-label="Link to Learning Hybrid Dynamics Via Convex Optimizations" title="Open paper">&#x1F517;</a>
+      <br>
+      <p></p>
+      <p><em>TL;DR:</em> Convex optimization-based identification of hybrid dynamical systems.</p>
+    </td>
+  </tr>
+<tr bgcolor="#ffffff">
+    <td style="padding:16px;width:20%;vertical-align:middle">
+      <div class="one">
+      </div>
+      <script type="text/javascript">
+        function teng2024generalized_start(){document.getElementById('teng2024generalized_video').style.opacity="1";}
+        function teng2024generalized_stop(){document.getElementById('teng2024generalized_video').style.opacity="0";}
+        teng2024generalized_stop();
+      </script>
+    </td>
+    <td style="padding:8px;width:80%;vertical-align:middle">
+      <strong class="papertitle">A Generalized Metriplectic System Via Free Energy and System Identification Via Bilevel Convex Optimization</strong>
+      <br>
+      <strong>Sangli Teng</strong>, Kaito Iwasaki, William Clark, Xihang Yu, Anthony Bloch, Ram Vasudevan, Maani Ghaffari
+      <br>
+      <em>American Conrol Conference (ACC)</em>, 2025 <a class="paper-link" href="https://arxiv.org/abs/2410.06233" aria-label="Link to A Generalized Metriplectic System Via Free Energy and System Identification Via Bilevel Convex Optimization" title="Open paper">&#x1F517;</a>
+      <br>
+      <p></p>
+      <p><em>TL;DR:</em> Bilevel system identification of a symmetric structure for Hamiltonian systems.</p>
+    </td>
+  </tr>
+<tr bgcolor="#ffffff">
+    <td style="padding:16px;width:20%;vertical-align:middle">
+      <div class="one">
+      </div>
+      <script type="text/javascript">
+        function teng2022acc_start(){document.getElementById('teng2022acc_video').style.opacity="1";}
+        function teng2022acc_stop(){document.getElementById('teng2022acc_video').style.opacity="0";}
+        teng2022acc_stop();
+      </script>
+    </td>
+    <td style="padding:8px;width:80%;vertical-align:middle">
+      <strong class="papertitle">Input Influence Matrix Design for MIMO Discrete-Time Ultra-Local Model</strong>
+
+      <br>
+      <strong>Sangli Teng</strong>, Amit K. Sanyal, Ram Vasudevan, Anthony Bloch, Maani Ghaffari
+      <br>
+      <em>American Control Conference (ACC)</em>, 2022 <a class="paper-link" href="https://ieeexplore.ieee.org/stamp/stamp.jsp?arnumber=9867513" aria-label="Link to Input Influence Matrix Design for MIMO Discrete-Time Ultra-Local Model" title="Open paper">&#x1F517;</a>
+      <p></p>
+      <p><em>TL;DR:</em> Model-free tracking control of fully-actuated systems.</p>
+    </td>
+  </tr>
+</tbody></table>
+</section>
+
+<section class="publication-group" id="panel-robot-autonomy" aria-labelledby="robot-autonomy" hidden>
+  <h3 id="robot-autonomy">Robot Autonomy</h3>
+<table class="publication-table" style="width:100%;border:0px;border-spacing:0px 10px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
+<tr bgcolor="#ffffff">
+    <td style="padding:16px;width:20%;vertical-align:middle">
+      <div class="thumb">
+        <video autoplay muted loop playsinline preload="metadata" poster="data/ICRA2026.png">
+          <source src="data/ego-vcp.mp4" type="video/mp4">
+        </video>
+      </div>
+    </td>
+    <td style="padding:8px;width:80%;vertical-align:middle">
+      <strong class="papertitle">Ego-Vision World Model for Humanoid Contact Planning</strong>
+      <br>
+      Hang Liu, Yuman Gao, <strong>Sangli Teng</strong>, Yufeng Chi, Yakun Sophia Shao, Zhongyu Li, Maani Ghaffari, Koushil Sreenath
+      <br>
+      <em>IEEE International Conference on Robotics and Automation (ICRA)</em>, 2026 <a class="paper-link" href="https://ego-vcp.github.io/" aria-label="Link to Ego-Vision World Model for Humanoid Contact Planning" title="Open paper">&#x1F517;</a>
+      <br>
+      <p></p>
+      <p><em>TL;DR:</em> A vision-conditioned world model for humanoid contact-rich motion planning.</p>
+    </td>
+  </tr>
+<!-- Yellow highlight disabled: bgcolor="#ffffd0" -->
+  <tr>
+    <td style="padding:16px;width:20%;vertical-align:middle">
+      <div class="thumb">
+        <video autoplay muted loop playsinline preload="metadata" poster="data/dog-skate.png">
+          <source src="data/skatedog.mp4" type="video/mp4">
+          您的浏览器不支持 HTML5 视频。
+        </video>
+      </div>
+    </td>
+    <td style="padding:8px;width:80%;vertical-align:middle">
+      <strong class="papertitle">Discrete-Time Hybrid Automata Learning: Legged Locomotion Meets Skateboarding</strong>
+      <br>
+      Hang Liu, <strong>Sangli Teng</strong>, Ben Liu, Wei Zhang, Maani Ghaffari
+      <br>
+      <em>Robotics: Science and Systems (RSS)</em>, 2025 <a class="paper-link" href="https://umich-curly.github.io/DHAL/" aria-label="Link to Discrete-Time Hybrid Automata Learning: Legged Locomotion Meets Skateboarding" title="Open paper">&#x1F517;</a>
+      <br>
+      <p></p>
+      <p><em>TL;DR:</em> Hybrid systems as the inductive bias for interpretible reinforcement learning.</p>
+    </td>
+  </tr>
+<tr bgcolor="#ffffff">
+    <td style="padding:16px;width:20%;vertical-align:middle">
+      <div class="one">
+        <img src='data/IROS2022.jpg' width="160">
+      </div>
+      <script type="text/javascript">
+        function teng2022iros_start(){document.getElementById('teng2022iros_video').style.opacity="1";}
+        function teng2022iros_stop(){document.getElementById('teng2022iros_video').style.opacity="0";}
+        teng2022iros_stop();
+      </script>
+    </td>
+    <td style="padding:8px;width:80%;vertical-align:middle">
+
+      <strong class="papertitle">An Error-State Model Predictive Control on Connected Matrix Lie Groups for Legged Robot Control</strong>
+      <br>
+      <strong>Sangli Teng</strong>, Dianhao Chen, William Clark, Maani Ghaffari
+      <br>
+      <em>IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)</em>, 2022 <a class="paper-link" href="https://ieeexplore.ieee.org/stamp/stamp.jsp?arnumber=9981282" aria-label="Link to An Error-State Model Predictive Control on Connected Matrix Lie Groups for Legged Robot Control" title="Open paper">&#x1F517;</a>
+      <p></p>
+      <p><em>TL;DR:</em> Error-state MPC for legged robot trajectory tracking.</p>
+    </td>
+  </tr>
+<tr bgcolor="#ffffff">
+    <td style="padding:16px;width:20%;vertical-align:middle">
+      <div class="one">
+        <img src='data/iig.png' width="160">
+      </div>
+      <script type="text/javascript">
+        function teng2021toward_start(){document.getElementById('teng2021toward_video').style.opacity="1";}
+        function teng2021toward_stop(){document.getElementById('teng2021toward_video').style.opacity="0";}
+        teng2021toward_stop();
+      </script>
+    </td>
+    <td style="padding:8px;width:80%;vertical-align:middle">
+      <strong class="papertitle">Toward Safety-Aware Informative Motion Planning for Legged Robots</strong> <a class="paper-link" href="https://arxiv.org/abs/2103.14252" aria-label="Link to Toward Safety-Aware Informative Motion Planning for Legged Robots" title="Open paper">&#x1F517;</a>
+      <br>
+      <strong>Sangli Teng</strong>, Yukai Gong, Jessy W. Grizzle, Maani Ghaffari
+      <br>
+      <br>
+      <p></p>
+      <p><em>TL;DR:</em> Combining safety awareness and information gain in motion planning for legged robots.</p>
+    </td>
+  </tr>
+</tbody></table>
+</section>
               </td>
             </tr>
           </tbody></table>
@@ -548,5 +699,23 @@
         </td>
       </tr>
     </table>
+    <script>
+      const publicationButtons = document.querySelectorAll('.publication-topics button');
+      const publicationGroups = document.querySelectorAll('.publication-group');
+
+      publicationButtons.forEach((button) => {
+        button.addEventListener('click', () => {
+          const selectedPanel = button.getAttribute('aria-controls');
+
+          publicationButtons.forEach((item) => {
+            item.setAttribute('aria-pressed', String(item === button));
+          });
+
+          publicationGroups.forEach((group) => {
+            group.hidden = group.id !== selectedPanel;
+          });
+        });
+      });
+    </script>
   </body>
 </html>
