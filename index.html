@@ -243,13 +243,13 @@
                 <h2>Selected Publications</h2>
 
 <nav class="publication-topics" aria-label="Publication topics">
-  <button type="button" aria-controls="panel-geometric-control" aria-pressed="true">Geometric Control</button>
+  <button type="button" aria-controls="panel-robot-autonomy" aria-pressed="true">Robot Autonomy</button>
+  <button type="button" aria-controls="panel-geometric-control" aria-pressed="false">Geometric Control</button>
   <button type="button" aria-controls="panel-probabilistic-state-estimation" aria-pressed="false">Probabilistic State Estimation</button>
   <button type="button" aria-controls="panel-learning-dynamical-systems" aria-pressed="false">Learning Dynamical Systems</button>
-  <button type="button" aria-controls="panel-robot-autonomy" aria-pressed="false">Robot Autonomy</button>
 </nav>
 
-<section class="publication-group" id="panel-geometric-control" aria-labelledby="geometric-control">
+<section class="publication-group" id="panel-geometric-control" aria-labelledby="geometric-control" hidden>
   <h3 id="geometric-control">Geometric Control</h3>
 <table class="publication-table" style="width:100%;border:0px;border-spacing:0px 10px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
 <!-- Yellow highlight disabled: bgcolor="#ffffd0" -->
@@ -594,14 +594,32 @@
 </tbody></table>
 </section>
 
-<section class="publication-group" id="panel-robot-autonomy" aria-labelledby="robot-autonomy" hidden>
+<section class="publication-group" id="panel-robot-autonomy" aria-labelledby="robot-autonomy">
   <h3 id="robot-autonomy">Robot Autonomy</h3>
 <table class="publication-table" style="width:100%;border:0px;border-spacing:0px 10px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
+  <tr>
+    <td style="padding:16px;width:20%;vertical-align:middle">
+      <div class="thumb">
+        <video autoplay muted loop playsinline preload="metadata">
+          <source src="data/H04_Jump.mp4" type="video/mp4">
+        </video>
+      </div>
+    </td>
+    <td style="padding:8px;width:80%;vertical-align:middle">
+      <strong class="papertitle">SuperSafe: Safe Humanoid Whole-Body Control via Constrained Reinforcement Learning</strong>
+      <br>
+      <strong>Sangli Teng</strong><sup title="Equal contribution">&dagger;</sup>, Huixuan Cheng<sup title="Equal contribution">&dagger;</sup>, Andy Yat Ho Liu, Qiayuan Liao, Koushil Sreenath
+      <br>
+      <em>In submission for future publications</em> <a class="paper-link" href="https://supersafe-humanoid.github.io/" aria-label="SuperSafe project website" title="Open project website">&#x1F517;</a>
+      <br>
+      <p><em>TL;DR:</em> A SINGLE safe tracking policy for agile humanoid motion control.</p>
+    </td>
+  </tr>
 <tr bgcolor="#ffffff">
     <td style="padding:16px;width:20%;vertical-align:middle">
       <div class="thumb">
         <video autoplay muted loop playsinline preload="metadata" poster="data/ICRA2026.png">
-          <source src="data/ego-vcp.mp4" type="video/mp4">
+          <source src="data/ball-1.mp4" type="video/mp4">
         </video>
       </div>
     </td>
